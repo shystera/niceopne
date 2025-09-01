@@ -140,7 +140,11 @@
     <!-- Video Upload Modal -->
     <div id="video-upload-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden">
         <div class="flex items-center justify-center min-h-screen p-4">
+<<<<<<< HEAD
             <div class="bg-gray-900 border border-purple-800/50 rounded-xl shadow-2xl p-6 w-full max-w-lg">
+=======
+            <div class="bg-gray-900 border border-purple-800/50 rounded-xl shadow-2xl p-6 w-full max-w-md">
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg font-semibold text-white">Upload Video</h3>
                     <button id="close-video-modal" class="text-gray-400 hover:text-white">
@@ -151,13 +155,20 @@
                 </div>
                 
                 <div id="upload-content">
+<<<<<<< HEAD
                     <!-- Simple file upload interface -->
+=======
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                     <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center">
                         <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                         </svg>
                         <p class="text-gray-300 mb-2">Select your video file</p>
+<<<<<<< HEAD
                         <input id="video-file-input" type="file" accept="video/*" class="mb-4 text-white">
+=======
+                        <input id="video-file-input" type="file" accept="video/*" class="mb-4">
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                         <br>
                         <button id="upload-video-btn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md font-medium transition-colors">
                             Upload Video
@@ -170,6 +181,7 @@
                     <div class="text-center">
                         <div class="mb-4">
                             <div class="flex justify-between text-sm text-gray-300 mb-1">
+<<<<<<< HEAD
                                 <span>Processing...</span>
                                 <span id="upload-percentage">100%</span>
                             </div>
@@ -178,6 +190,16 @@
                             </div>
                         </div>
                         <p class="text-gray-400 text-sm">Video uploaded successfully!</p>
+=======
+                                <span>Uploading...</span>
+                                <span id="upload-percentage">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div id="upload-progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Uploading directly to Mux...</p>
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                     </div>
                 </div>
                 
@@ -186,19 +208,30 @@
                         <strong>🎬 Professional Video Hosting:</strong> Videos are uploaded directly to Mux for global CDN delivery and automatic encoding.
                     </p>
                 </div>
+<<<<<<< HEAD
+=======
+                    </div>
+                    <p class="text-xs text-gray-400">Please don't close this window while uploading.</p>
+                </div>
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
             </div>
         </div>
     </div>
 
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script type="module">
+<<<<<<< HEAD
         import { utils } from './supabase-client.js';
+=======
+        import { auth, db, supabase } from './supabase-client.js';
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
 
         let courseModules = [];
         let moduleCounter = 0;
         let currentUploadLessonId = null;
 
         document.addEventListener('DOMContentLoaded', async () => {
+<<<<<<< HEAD
             const { user, profile } = await utils.requireAuth('coach');
             if (!user || !profile) {
                 return;
@@ -212,6 +245,34 @@
             }
 
             initializePage(courseData);
+=======
+            // Check authentication
+            try {
+                const { user, error: userError } = await auth.getCurrentUser();
+                if (userError || !user) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const { data: profile } = await auth.getUserProfile(user.id);
+                if (!profile || profile.role !== 'coach') {
+                    window.location.href = '/role.html';
+                    return;
+                }
+
+                // Check if step 1 data exists
+                const courseData = JSON.parse(localStorage.getItem('courseCreationData') || '{}');
+                if (!courseData.step1) {
+                    window.location.href = 'create-course-step1.html';
+                    return;
+                }
+
+                initializePage(courseData);
+            } catch (error) {
+                console.error('Authentication error:', error);
+                window.location.href = '/login.html';
+            }
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
         });
 
         function initializePage(courseData) {
@@ -486,6 +547,7 @@
                 document.getElementById('upload-content').classList.add('hidden');
                 document.getElementById('upload-progress').classList.remove('hidden');
 
+<<<<<<< HEAD
                 const lesson = findLessonById(lessonId);
 
                 // Step 1: Create lesson in Supabase first (if not already created)
@@ -522,6 +584,33 @@
                 }
 
                 // Step 2: Get direct upload URL from server (includes Supabase integration)
+=======
+                // Step 1: Create lesson in Supabase first
+                const lesson = findLessonById(lessonId);
+                let supabaseLessonId;
+
+                const response = await fetch('http://localhost:3001/api/lessons', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        module_id: 'temp-module-id', // You'll need to create modules first
+                        title: lesson.title,
+                        description: lesson.description || '',
+                        order_index: lesson.order || 0
+                    })
+                });
+
+                if (response.ok) {
+                    const lessonData = await response.json();
+                    supabaseLessonId = lessonData.id;
+                } else {
+                    throw new Error('Failed to create lesson in database');
+                }
+
+                // Step 2: Get direct upload URL from backend
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                 const uploadUrlResponse = await fetch('http://localhost:3001/api/mux/upload-url', {
                     method: 'POST',
                     headers: {
@@ -534,11 +623,18 @@
                 });
 
                 if (!uploadUrlResponse.ok) {
+<<<<<<< HEAD
                     const errorData = await uploadUrlResponse.json();
                     throw new Error(`Failed to get upload URL: ${errorData.error || 'Unknown error'}`);
                 }
 
                 const { url: upload_url, id: upload_id } = await uploadUrlResponse.json();
+=======
+                    throw new Error('Failed to get upload URL');
+                }
+
+                const { upload_url, upload_id } = await uploadUrlResponse.json();
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
 
                 // Step 3: Upload directly to Mux
                 const xhr = new XMLHttpRequest();
@@ -551,6 +647,7 @@
                     }
                 });
 
+<<<<<<< HEAD
                 xhr.addEventListener('load', async () => {
                     if (xhr.status === 200 || xhr.status === 201) {
                         // Upload successful
@@ -594,6 +691,21 @@
                             
                             alert('Video uploaded successfully! 🎬\n\nYour video is being processed.');
                         }
+=======
+                xhr.addEventListener('load', () => {
+                    if (xhr.status === 200 || xhr.status === 201) {
+                        // Update local lesson data
+                        lesson.hasVideo = true;
+                        lesson.uploadStatus = 'processing';
+                        lesson.supabaseLessonId = supabaseLessonId;
+                        lesson.muxUploadId = upload_id;
+                        
+                        updateLessonVideoStatus(lessonId);
+                        updateSummary();
+                        
+                        closeVideoModal();
+                        alert('Video uploaded successfully! 🎬\n\nYour video is being processed and will be ready shortly.');
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                     } else {
                         throw new Error(`Upload failed with status: ${xhr.status}`);
                     }
@@ -609,7 +721,11 @@
 
             } catch (error) {
                 console.error('Upload error:', error);
+<<<<<<< HEAD
                 alert('Failed to upload video: ' + error.message + '\n\nMake sure the Mux + Supabase server is running: npm run fullstack');
+=======
+                alert('Failed to upload video: ' + error.message);
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
                 closeVideoModal();
             }
         }
@@ -653,8 +769,12 @@
         function saveData() {
             const courseData = JSON.parse(localStorage.getItem('courseCreationData') || '{}');
             courseData.step2 = {
+<<<<<<< HEAD
                 modules: courseModules,
                 lastSaved: new Date().toISOString()
+=======
+                modules: courseModules
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
             };
             localStorage.setItem('courseCreationData', JSON.stringify(courseData));
         }

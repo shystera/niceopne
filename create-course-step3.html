@@ -180,12 +180,17 @@
 
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script type="module">
+<<<<<<< HEAD
         import { utils, db, supabase } from './supabase-client.js';
+=======
+        import { auth, db, supabase } from './supabase-client.js';
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
 
         let courseData = {};
         let currentUser = null;
 
         document.addEventListener('DOMContentLoaded', async () => {
+<<<<<<< HEAD
             const { user, profile } = await utils.requireAuth('coach');
             if (!user || !profile) {
                 return;
@@ -202,6 +207,37 @@
             }
 
             initializePage();
+=======
+            // Check authentication
+            try {
+                const { user, error: userError } = await auth.getCurrentUser();
+                if (userError || !user) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const { data: profile } = await auth.getUserProfile(user.id);
+                if (!profile || profile.role !== 'coach') {
+                    window.location.href = '/role.html';
+                    return;
+                }
+
+                currentUser = user;
+
+                // Check if previous steps data exists
+                courseData = JSON.parse(localStorage.getItem('courseCreationData') || '{}');
+                if (!courseData.step1 || !courseData.step2) {
+                    alert('Missing course data. Please complete all previous steps.');
+                    window.location.href = 'create-course-step1.html';
+                    return;
+                }
+
+                initializePage();
+            } catch (error) {
+                console.error('Authentication error:', error);
+                window.location.href = '/login.html';
+            }
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
         });
 
         function initializePage() {

@@ -169,15 +169,53 @@
 
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script type="module">
-        import { utils } from './supabase-client.js';
+<<<<<<< HEAD
+        import { auth, supabase } from './supabase-client.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
-            const { user, profile } = await utils.requireAuth('coach');
-            if (!user || !profile) {
-                // requireAuth handles redirection, so we can just stop execution
-                return;
+            // Check authentication
+            try {
+                const { user, error: userError } = await auth.getCurrentUser();
+                if (userError || !user) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const { data: profile } = await auth.getUserProfile(user.id);
+                if (!profile || profile.role !== 'coach') {
+                    window.location.href = '/role.html';
+                    return;
+                }
+
+                initializePage();
+            } catch (error) {
+                console.error('Authentication error:', error);
+                window.location.href = '/login.html';
             }
-            initializePage();
+=======
+        import { auth, supabase } from './supabase-client.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check authentication
+            try {
+                const { user, error: userError } = await auth.getCurrentUser();
+                if (userError || !user) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const { data: profile } = await auth.getUserProfile(user.id);
+                if (!profile || profile.role !== 'coach') {
+                    window.location.href = '/role.html';
+                    return;
+                }
+
+                initializePage();
+            } catch (error) {
+                console.error('Authentication error:', error);
+                window.location.href = '/login.html';
+            }
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
         });
 
         function initializePage() {

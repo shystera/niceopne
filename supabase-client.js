@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
 // Supabase configuration - using CDN version
 const supabaseUrl = 'https://zmqayrsopghnzrfuqybw.supabase.co'
 const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptcWF5cnNvcGdobnpyZnVxeWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYyMjM3ODksImV4cCI6MjA3MTc5OTc4OX0.sPrgn7n3MmkfouzKtH6q3XC3J4GfIbGl3j4AeIna24w'
@@ -19,11 +22,19 @@ export const auth = {
           emailRedirectTo: window.location.origin
         }
       })
+<<<<<<< HEAD
 
       if (error) {
         throw error;
       }
 
+=======
+      
+      if (error) {
+        throw error;
+      }
+      
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
       // Step 2: Manually create the profile
       if (data.user) {
         try {
@@ -35,7 +46,11 @@ export const auth = {
               full_name: userData.full_name || data.user.email.split('@')[0],
               role: userData.role || 'student'
             }]);
+<<<<<<< HEAD
 
+=======
+          
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
           if (profileError) {
             console.error('Profile creation failed:', profileError);
             // Don't fail the entire signup for this
@@ -44,9 +59,15 @@ export const auth = {
           console.error('Profile creation error:', profileError);
         }
       }
+<<<<<<< HEAD
 
       return { data, error: null }
 
+=======
+      
+      return { data, error: null }
+      
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
     } catch (error) {
       console.error('Signup error:', error);
       return { data: null, error }
@@ -319,6 +340,7 @@ export const db = {
   }
 }
 
+<<<<<<< HEAD
 // Mux integration helpers (client-side only)
 export const mux = {
   // Create local video reference (no external API needed)
@@ -336,10 +358,33 @@ export const mux = {
       return { data, error: null };
     } catch (error) {
       console.error('Local upload reference creation failed:', error);
+=======
+// Mux integration helpers
+export const mux = {
+  // Create upload URL for video
+  async createUploadUrl() {
+    try {
+      const response = await fetch('http://localhost:3001/api/mux/uploads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to create upload URL');
+      }
+      
+      const data = await response.json();
+      return { data, error: null };
+    } catch (error) {
+      console.error('Mux upload URL creation failed:', error);
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
       return { data: null, error };
     }
   },
 
+<<<<<<< HEAD
   // Get asset details (client-side simulation)
   async getAsset(assetId) {
     try {
@@ -358,6 +403,21 @@ export const mux = {
       return { data, error: null };
     } catch (error) {
       console.error('Failed to get local asset:', error);
+=======
+  // Get asset details
+  async getAsset(assetId) {
+    try {
+      const response = await fetch(`http://localhost:3001/api/mux/assets/${assetId}`);
+      
+      if (!response.ok) {
+        throw new Error('Failed to get asset details');
+      }
+      
+      const data = await response.json();
+      return { data, error: null };
+    } catch (error) {
+      console.error('Failed to get Mux asset:', error);
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
       return { data: null, error };
     }
   },
@@ -394,7 +454,11 @@ export const mux = {
 
       while (!asset && attempts < maxAttempts) {
         await new Promise(resolve => setTimeout(resolve, 10000)); // Wait 10 seconds
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
         try {
           const { data: assetData } = await this.getAsset(uploadData.data.new_asset_settings.asset_id || uploadId);
           if (assetData && assetData.data && assetData.data.status === 'ready') {
@@ -404,7 +468,11 @@ export const mux = {
         } catch (e) {
           // Asset might not be created yet, continue polling
         }
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
         attempts++;
         if (onProgress) {
           onProgress({ stage: 'processing', attempts, maxAttempts });
@@ -435,6 +503,7 @@ export const mux = {
 // Utility functions
 export const utils = {
   // Redirect based on user role
+<<<<<<< HEAD
   async redirectBasedOnRole(role) {
     if (role === 'coach') {
         window.location.href = '/coach-admin-panel.html';
@@ -489,6 +558,54 @@ export const utils = {
     }
 
     return { user, profile };
+=======
+  async redirectBasedOnRole() {
+    const { user } = await auth.getCurrentUser()
+    if (!user) {
+      window.location.href = '/login.html'
+      return
+    }
+
+    const { data: profile } = await auth.getUserProfile(user.id)
+    if (!profile) {
+      window.location.href = '/role.html'
+      return
+    }
+
+    if (profile.role === 'coach') {
+      window.location.href = '/coach-admin-panel.html'
+    } else {
+      window.location.href = '/student-panel.html'
+    }
+  },
+
+  // Check if user is authenticated and has role
+  async requireAuth(requiredRole = null, skipRedirect = false) {
+    const { user } = await auth.getCurrentUser()
+    if (!user) {
+      if (!skipRedirect) {
+        window.location.href = '/login.html'
+      }
+      return null
+    }
+
+    const { data: profile } = await auth.getUserProfile(user.id)
+    if (!profile) {
+      if (!skipRedirect) {
+        window.location.href = '/role.html'
+      }
+      return null
+    }
+
+    if (requiredRole && profile.role !== requiredRole) {
+      if (!skipRedirect) {
+        await utils.redirectBasedOnRole()
+      }
+      return null
+    }
+
+    return { user, profile }
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
   },
 
   // Check authentication without redirecting
@@ -500,7 +617,11 @@ export const utils = {
   formatDuration(seconds) {
     if (!seconds) return '0:00'
     const minutes = Math.floor(seconds / 60)
+<<<<<<< HEAD
     const remainingSeconds = Math.floor(seconds % 60)
+=======
+    const remainingSeconds = seconds % 60
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`
   },
 
@@ -508,4 +629,8 @@ export const utils = {
   generateThumbnail(title) {
     return `https://via.placeholder.com/400x225/6366f1/ffffff?text=${encodeURIComponent(title)}`
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b

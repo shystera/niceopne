@@ -639,20 +639,43 @@
         // Mux upload functionality
         async function uploadVideoToMux(file, lessonData) {
             try {
-                // Client-side video processing - simulate upload
-                console.log('Processing video:', file.name);
-                
-                // Create local video URL for preview
-                const localVideoUrl = URL.createObjectURL(file);
-                
-                // Store video info locally
-                const videoInfo = {
-                    fileName: file.name,
-                    fileSize: file.size,
-                    fileType: file.type,
-                    uploadDate: new Date().toISOString(),
-                    localUrl: localVideoUrl
-                };
+<<<<<<< HEAD
+                // Step 1: Create Mux upload URL
+                const uploadResponse = await fetch('http://localhost:3001/api/mux/uploads', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        cors_origin: window.location.origin
+                    })
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('Failed to create upload URL');
+                }
+
+                const uploadData = await uploadResponse.json();
+                const { url: uploadUrl, id: uploadId } = uploadData.data;
+=======
+                // Step 1: Create Mux upload URL
+                const uploadResponse = await fetch('http://localhost:3001/api/mux/uploads', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        cors_origin: window.location.origin
+                    })
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('Failed to create upload URL');
+                }
+
+                const uploadData = await uploadResponse.json();
+                const { url: uploadUrl, id: uploadId } = uploadData.data;
+>>>>>>> afae74a9749c2b43999a2b85f27177c72279781b
 
                 // Step 2: Upload file to Mux
                 const formData = new FormData();
